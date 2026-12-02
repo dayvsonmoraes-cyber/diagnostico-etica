@@ -102,16 +102,34 @@ footer{text-align:center;font-size:11.5px;color:var(--muted);padding:14px 20px 2
 <section class="screen on" id="s-intro">
 <div class="card hero">
 <h1>Como está a saúde da sua empresa?</h1>
-<p class="lead">Responda 15 perguntas rápidas e receba na hora um diagnóstico da sua empresa, feito pela equipe da Ética Exclusive.</p>
+<p class="lead">Responda 10 perguntas rápidas e receba na hora um diagnóstico da sua empresa, feito pela equipe da Ética Exclusive.</p>
 <ul class="bullets">
 <li>Contábil e tributário</li>
 <li>Finanças e lucro</li>
-<li>Departamento pessoal</li>
 <li>Legalização e alvarás</li>
 <li>Gestão e planejamento</li>
 </ul>
 <button class="btn" onclick="App.start()">Começar diagnóstico</button>
 <p class="small center" style="margin-top:12px">Leva cerca de 3 minutos. Gratuito.</p>
+</div>
+</section>
+<!-- Lead -->
+<section class="screen" id="s-lead">
+<div class="step-label">Seus dados</div>
+<h2>Antes de começar, conte quem é você</h2>
+<p class="lead" style="margin-top:-8px">Seu diagnóstico aparece na tela ao final. Um especialista pode te enviar a análise completa.</p>
+<div class="field" id="f-nome"><label for="l-nome">Seu nome</label><input id="l-nome" autocomplete="name" placeholder="Nome e sobrenome"><div class="err">Informe seu nome.</div></div>
+<div class="field" id="f-emp"><label for="l-emp">Nome da empresa</label><input id="l-emp" autocomplete="organization" placeholder="Empresa"><div class="err">Informe o nome da empresa.</div></div>
+<div class="field" id="f-tel"><label for="l-tel">WhatsApp</label><input id="l-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(79) 9 9999-9999"><div class="err">Informe um WhatsApp com DDD.</div></div>
+<div class="field" id="f-mail"><label for="l-mail">E-mail</label><input id="l-mail" type="email" inputmode="email" autocomplete="email" placeholder="voce@empresa.com.br"><div class="err">Informe um e-mail válido.</div></div>
+<div class="field" id="f-cargo"><label for="l-cargo">Cargo</label>
+<select id="l-cargo"><option value="">Selecione</option><option>Sócio(a) / Proprietário(a)</option><option>Diretor(a) / Gestor(a)</option><option>Financeiro / Administrativo</option><option>Outro</option></select></div>
+<label class="check"><input type="checkbox" id="l-contato" checked> Quero que um especialista da Ética me chame no WhatsApp para explicar o diagnóstico (sem compromisso).</label>
+<label class="check" id="f-lgpd"><input type="checkbox" id="l-lgpd"> Autorizo a Ética Exclusive a usar meus dados para contato e envio do diagnóstico, conforme a LGPD (Lei 13.709/2018).</label>
+<div class="small" id="lgpd-err" style="color:var(--bad);display:none;margin-bottom:8px">É preciso autorizar o uso dos dados para continuar.</div>
+<div class="nav">
+<button class="btn" onclick="App.afterLead()">Continuar</button>
+<button class="btn ghost" onclick="App.go('s-intro')">Voltar</button>
 </div>
 </section>
 <!-- Perfil -->
@@ -138,7 +156,7 @@ footer{text-align:center;font-size:11.5px;color:var(--muted);padding:14px 20px 2
 </select></div>
 <div class="nav">
 <button class="btn" id="perfil-next" disabled onclick="App.afterPerfil()">Continuar</button>
-<button class="btn ghost" onclick="App.go('s-intro')">Voltar</button>
+<button class="btn ghost" onclick="App.go('s-lead')">Voltar</button>
 </div>
 </section>
 <!-- Pergunta -->
@@ -148,25 +166,6 @@ footer{text-align:center;font-size:11.5px;color:var(--muted);padding:14px 20px 2
 <h2 id="q-text"></h2>
 <div class="opts" id="q-opts"></div>
 <div class="nav"><button class="btn ghost" onclick="App.back()">Voltar</button></div>
-</section>
-<!-- Lead -->
-<section class="screen" id="s-lead">
-<div class="step-label">Último passo</div>
-<h2>Para onde enviamos o seu diagnóstico?</h2>
-<p class="lead" style="margin-top:-8px">Seu resultado aparece na próxima tela. Um especialista pode te enviar a análise completa.</p>
-<div class="field" id="f-nome"><label for="l-nome">Seu nome</label><input id="l-nome" autocomplete="name" placeholder="Nome e sobrenome"><div class="err">Informe seu nome.</div></div>
-<div class="field" id="f-emp"><label for="l-emp">Nome da empresa</label><input id="l-emp" autocomplete="organization" placeholder="Empresa"><div class="err">Informe o nome da empresa.</div></div>
-<div class="field" id="f-tel"><label for="l-tel">WhatsApp</label><input id="l-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(79) 9 9999-9999"><div class="err">Informe um WhatsApp com DDD.</div></div>
-<div class="field" id="f-mail"><label for="l-mail">E-mail</label><input id="l-mail" type="email" inputmode="email" autocomplete="email" placeholder="voce@empresa.com.br"><div class="err">Informe um e-mail válido.</div></div>
-<div class="field" id="f-cargo"><label for="l-cargo">Cargo</label>
-<select id="l-cargo"><option value="">Selecione</option><option>Sócio(a) / Proprietário(a)</option><option>Diretor(a) / Gestor(a)</option><option>Financeiro / Administrativo</option><option>Outro</option></select></div>
-<label class="check"><input type="checkbox" id="l-contato" checked> Quero que um especialista da Ética me chame no WhatsApp para explicar o diagnóstico (sem compromisso).</label>
-<label class="check" id="f-lgpd"><input type="checkbox" id="l-lgpd"> Autorizo a Ética Exclusive a usar meus dados para contato e envio do diagnóstico, conforme a LGPD (Lei 13.709/2018).</label>
-<div class="small" id="lgpd-err" style="color:var(--bad);display:none;margin-bottom:8px">É preciso autorizar o uso dos dados para ver o resultado.</div>
-<div class="nav">
-<button class="btn" onclick="App.submit()">Ver meu diagnóstico</button>
-<button class="btn ghost" onclick="App.back()">Voltar</button>
-</div>
 </section>
 <!-- Carregando -->
 <section class="screen" id="s-load">
@@ -212,7 +211,6 @@ criticas:"entry.1305421750", contato:"entry.270204942", respostas:"entry.9701022
 const AREAS = {
 cont: "Contábil e tributário",
 fin:  "Finanças e lucro",
-dp:   "Departamento pessoal",
 leg:  "Legalização e alvarás",
 ges:  "Gestão e planejamento"
 };
@@ -220,7 +218,7 @@ ges:  "Gestão e planejamento"
 const QUESTIONS = [
 {a:"cont", q:"Você sabe se o regime tributário da sua empresa é o que paga menos imposto?", o:[
 ["Sim, foi comparado com outros regimes no último ano",3],["Sei qual é o regime, mas nunca foi comparado",1],["Não sei qual é o regime nem se é o melhor",0]]},
-{a:"cont", q:"Você recebe e usa relatórios contábeis (balancete, DRE) todo mês?", o:[
+{a:"cont", q:"Você recebe e usa relatórios gerenciais (balancete, DRE) todo mês?", o:[
 ["Recebo e uso para decidir",3],["Recebo, mas não entendo ou não uso",1],["Não recebo relatórios",0]]},
 {a:"cont", q:"Como estão os impostos e as certidões negativas (CND) da empresa?", o:[
 ["Tudo em dia, tiro CND sem problema",3],["Tenho algumas pendências ou parcelamentos",1],["Não sei ou tenho débitos em aberto",0]]},
@@ -230,22 +228,12 @@ const QUESTIONS = [
 ["Sei os dois números com segurança",3],["Tenho uma noção aproximada",1],["Não sei",0]]},
 {a:"fin", q:"Como você controla o fluxo de caixa (entradas e saídas)?", o:[
 ["Sistema ou planilha atualizada toda semana",3],["Anoto de vez em quando",1],["Não faço controle",0]]},
-{a:"dp", dp:true, q:"Todos os colaboradores estão registrados corretamente (carteira, eSocial, controle de ponto)?", o:[
-["Sim, tudo formalizado",3],["A maioria, mas há informalidade",1],["Não tenho esse controle",0]]},
-{a:"dp", dp:true, q:"Férias, 13º e rescisões são calculados e pagos no prazo, sem surpresas?", o:[
-["Sempre, com planejamento",3],["Às vezes atrasa ou pega de surpresa",1],["Frequentemente dá problema",0]]},
-{a:"dp", dp:true, q:"Nos últimos 2 anos, a empresa teve reclamação trabalhista, autuação ou notificação?", o:[
-["Nenhuma",3],["Uma vez",1],["Mais de uma vez",0]]},
 {a:"leg", q:"Os alvarás e licenças (funcionamento, bombeiros, vigilância sanitária, ambiental) estão em dia?", o:[
 ["Todos válidos e acompanho os vencimentos",3],["Alguns vencidos ou em renovação",1],["Não sei quais preciso ter",0]]},
-{a:"leg", q:"O contrato social está atualizado com a realidade (endereço, sócios, atividades/CNAE)?", o:[
-["Sim, está atualizado",3],["Tem algo desatualizado",1],["Não sei",0]]},
 {a:"leg", q:"Você já perdeu uma venda, licitação ou crédito por falta de documento ou certidão?", o:[
 ["Nunca",3],["Já aconteceu uma vez",1],["Acontece com frequência",0]]},
 {a:"ges", q:"A empresa tem metas e acompanha indicadores todo mês?", o:[
 ["Sim, metas definidas e acompanhadas",3],["Tenho metas, mas não acompanho",1],["Não tenho metas",0]]},
-{a:"ges", q:"Como são tomadas as decisões de preço, investimento e contratação?", o:[
-["Com base em números e relatórios",3],["Um pouco de números, muito de intuição",1],["Só pela intuição",0]]},
 {a:"ges", q:"Como você vê sua contabilidade hoje?", o:[
 ["Uma parceira que me orienta nas decisões",3],["Só manda guias e cuida das obrigações",1],["Não tenho contador ou estou insatisfeito",0]]}
 ];
@@ -254,15 +242,13 @@ cont:{t:"Revise seu regime e seus impostos",
 p:"Empresas no regime errado podem pagar bem mais imposto do que precisam. Um planejamento tributário compara Simples, Presumido e Real e regulariza pendências para manter as certidões em dia."},
 fin:{t:"Organize o financeiro e descubra seu lucro real",
 p:"Separar PF e PJ, definir pró-labore e controlar o fluxo de caixa mostra quanto a empresa realmente lucra e quanto precisa vender para fechar o mês no azul."},
-dp:{t:"Reduza o risco trabalhista",
-p:"Registros, ponto, férias e rescisões fora do padrão são as principais causas de ações e multas. Uma revisão do departamento pessoal evita passivos que aparecem anos depois."},
 leg:{t:"Coloque alvarás e licenças em dia",
 p:"Alvará vencido pode gerar multa, interdição e perda de contratos. Um mapa de licenças com controle de vencimentos deixa a empresa sempre pronta para fiscalização e crédito."},
 ges:{t:"Decida com números, não só com intuição",
 p:"Metas, indicadores mensais e relatórios que você entende transformam a contabilidade em ferramenta de gestão. É o que diferencia a empresa que cresce da que só sobrevive."}
 };
 const App = {
-answers: {}, order: [], idx: 0, hasDP: true, result: null, sent:false,
+answers: {}, order: [], idx: 0, result: null, sent:false,
 $:(id)=>document.getElementById(id),
 go(id){
 document.querySelectorAll(".screen").forEach(s=>s.classList.remove("on"));
@@ -272,17 +258,17 @@ window.scrollTo({top:0,behavior:"smooth"});
 this.updateProgress(id);
 },
 updateProgress(id){
-const total = this.order.length + 2;
+const total = QUESTIONS.length + 2;
 let step = 0;
-if(id==="s-perfil") step = 0.5;
-else if(id==="s-q") step = 1 + this.idx;
-else if(id==="s-lead") step = total - 0.5;
+if(id==="s-lead") step = 0.3;
+else if(id==="s-perfil") step = 1;
+else if(id==="s-q") step = 2 + this.idx;
 this.$("progress").firstElementChild.style.width = Math.round(step/total*100)+"%";
 },
-start(){ this.go("s-perfil"); },
+start(){ this.go("s-lead"); },
+afterLead(){ if(this.validate()) this.go("s-perfil"); },
 afterPerfil(){
-this.hasDP = this.$("p-func").value !== "Nenhum";
-this.order = QUESTIONS.map((q,i)=>i).filter(i=>this.hasDP || !QUESTIONS[i].dp);
+this.order = QUESTIONS.map((q,i)=>i);
 this.idx = 0; this.renderQ(); this.go("s-q");
 },
 renderQ(){
@@ -310,12 +296,11 @@ this.updateProgress("s-q");
 },
 next(){
 if(this.idx < this.order.length-1){ this.idx++; this.renderQ(); window.scrollTo({top:0}); }
-else this.go("s-lead");
+else this.submit();
 },
 back(){
 const cur = document.querySelector(".screen.on").id;
-if(cur==="s-lead"){ this.idx=this.order.length-1; this.renderQ(); this.go("s-q"); }
-else if(this.idx>0){ this.idx--; this.renderQ(); }
+if(this.idx>0){ this.idx--; this.renderQ(); }
 else this.go("s-perfil");
 },
 validate(){
